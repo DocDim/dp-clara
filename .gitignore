@@ -1,0 +1,10 @@
+CLAUDE.md
+results/
+results.backup-*/
+data/
+.tmp_logos/
+.pytest_cache/
+__pycache__/
+*.pdf
+*.csv
+*.png
