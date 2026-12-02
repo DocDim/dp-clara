@@ -1,0 +1,87 @@
+{
+  "data_source": "Adult Census UCI",
+  "rows": 32561,
+  "features": [
+    "age",
+    "education_num",
+    "hours_per_week",
+    "sex",
+    "workclass"
+  ],
+  "k": 8,
+  "r": 3,
+  "t": 5,
+  "q": 0.1,
+  "epsilon_run": 1.0,
+  "epsilon_select": 0.5,
+  "epsilon_weights": 0.5,
+  "epsilon_total": 1.475695237245504,
+  "runtime_seconds": 8.416120300011244,
+  "reference_mse": 60.732723340660534,
+  "dp_background_mse": 169.9310831976905,
+  "all_feature_gower_distortion": {
+    "Random rows": 0.08291581368888577,
+    "No-noise CLARA": 0.07611250678214224,
+    "DP-CLARA": 0.09152415173864147
+  },
+  "kernelshap_fidelity": {
+    "features": [
+      "age",
+      "education_num",
+      "hours_per_week",
+      "sex",
+      "workclass"
+    ],
+    "feature_count": 5,
+    "explained_rows": 16,
+    "reference_background_rows": 512,
+    "nsamples": 64,
+    "metric": "KernelSHAP attribution agreement with a uniform reference background",
+    "attribution_units": "model output units",
+    "results": {
+      "Random rows": {
+        "attribution_rmse": 0.035130486075836354,
+        "attribution_mae": 0.026309252055130843,
+        "attribution_r2": 0.8353003377510113,
+        "additivity_rmse": 2.816672943841685e-17
+      },
+      "No-noise CLARA": {
+        "attribution_rmse": 0.008457708369432356,
+        "attribution_mae": 0.007009318914834206,
+        "attribution_r2": 0.9904538159535871,
+        "additivity_rmse": 2.8590886162583673e-17
+      },
+      "DP-CLARA": {
+        "attribution_rmse": 0.012663706741302617,
+        "attribution_mae": 0.010624978279556463,
+        "attribution_r2": 0.9785984079953296,
+        "additivity_rmse": 2.982718800819715e-17
+      }
+    }
+  },
+  "explanation_model": {
+    "type": "LogisticRegression",
+    "target": "income >50K",
+    "training_fraction": 0.8,
+    "reference_background_rows": 512,
+    "explained_rows": 16,
+    "seed": 20261201
+  },
+  "baseline_privacy": {
+    "Random rows": "non-private benchmark baseline",
+    "No-noise CLARA": "non-private benchmark baseline",
+    "DP-CLARA": "private SQL release"
+  },
+  "weights": [
+    0.27677277062082667,
+    0.02567654308825822,
+    0.012275161167142824,
+    0.04153088492788186,
+    0.015860928260380738,
+    0.07127934315515408,
+    0.23361481808336895,
+    0.32298955069698665
+  ],
+  "audit_id": "f9a2dd93-e13b-4fad-aaf5-b3fda3d9beac",
+  "real_dataset": true
+}

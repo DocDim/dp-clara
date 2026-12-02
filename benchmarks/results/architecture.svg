@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10" fill="none" stroke="#43546a" stroke-width="2"/>
+    </marker>
+    <marker id="blueArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    </marker>
+    <style>
+      .title { font: 700 26px Arial, sans-serif; fill: #102a43; }
+      .head { font: 700 18px Arial, sans-serif; fill: #102a43; }
+      .body { font: 15px Arial, sans-serif; fill: #334e68; }
+      .small { font: 13px Arial, sans-serif; fill: #52606d; }
+      .boundary { fill: #f3f6fa; stroke: #718096; stroke-width: 2; }
+      .box { fill: #fff; stroke: #9aa8b8; stroke-width: 2; rx: 12; }
+      .focus { fill: #e8f1ff; stroke: #2878b5; stroke-width: 3; rx: 14; }
+      .gap { fill: #fff7ed; stroke: #e99536; stroke-width: 2; rx: 12; }
+      .line { fill: none; stroke: #43546a; stroke-width: 2; marker-end: url(#arrow); }
+      .release { fill: none; stroke: #2563eb; stroke-width: 3; marker-end: url(#blueArrow); }
+    </style>
+  </defs>
+  <text x="40" y="42" class="title">DP-CLARA: trusted database fit and restricted release</text>
+
+  <rect x="35" y="72" width="825" height="525" rx="20" class="boundary"/>
+  <text x="65" y="108" class="head">PostgreSQL 17 — trusted compute zone</text>
+  <rect x="75" y="145" width="315" height="120" class="box"/>
+  <text x="100" y="180" class="head">Raw table + dataset registry</text>
+  <text x="100" y="212" class="body">Admin registers table and public schema</text>
+  <text x="100" y="240" class="small">Fit accepts approved dataset names only</text>
+
+  <rect x="75" y="350" width="315" height="155" class="box"/>
+  <text x="100" y="385" class="head">SQL work inside PL/Python</text>
+  <text x="100" y="418" class="body">BERNOULLI sample • assignment</text>
+  <text x="100" y="446" class="body">clamped aggregates • full-table scores</text>
+  <text x="100" y="476" class="small">SQL currently embedded in fit function</text>
+
+  <rect x="470" y="145" width="345" height="175" class="focus"/>
+  <text x="495" y="181" class="head">dp_clara.fit()</text>
+  <text x="495" y="213" class="body">SECURITY DEFINER; OID/name validation</text>
+  <text x="495" y="241" class="body">Reserve before scan; commit separately</text>
+  <text x="495" y="269" class="body">OpenDP joint Laplace aggregates</text>
+  <text x="495" y="297" class="small">OpenDP noisy-max selection; Laplace weights</text>
+
+  <rect x="470" y="385" width="345" height="120" class="box"/>
+  <text x="495" y="421" class="head">Ledger + audit</text>
+  <text x="495" y="453" class="body">dp_clara.ledger • dp_clara.audit</text>
+  <text x="495" y="481" class="small">Committed via restricted local reserver role</text>
+
+  <rect x="930" y="150" width="300" height="155" class="box"/>
+  <text x="955" y="186" class="head">Python client</text>
+  <text x="955" y="218" class="body">Calls fit by registered dataset name</text>
+  <text x="955" y="246" class="body">Receives centers, weights, spend, ID</text>
+  <text x="955" y="276" class="small">No registry or raw-table SELECT grant</text>
+
+  <rect x="930" y="400" width="300" height="105" class="box"/>
+  <text x="955" y="438" class="head">SHAP integration target</text>
+  <text x="955" y="470" class="body">DPBackground.to_shap()</text>
+  <text x="955" y="493" class="small">Adapter exists; explainer not yet tested</text>
+
+  <rect x="930" y="530" width="300" height="70" class="gap"/>
+  <text x="950" y="558" class="head">Prototype, not certification</text>
+  <text x="950" y="583" class="small">Independent proof + deployment review remain</text>
+
+  <path d="M390 205 L465 205" class="line"/>
+  <path d="M230 265 L230 345" class="line"/>
+  <path d="M390 427 L465 285" class="line"/>
+  <path d="M642 322 L642 380" class="line"/>
+  <path d="M820 220 L925 220" class="release"/>
+  <path d="M1080 310 L1080 395" class="line"/>
+  <text x="845" y="202" class="small" fill="#2563eb">DP release only</text>
+  <line x1="890" y1="72" x2="890" y2="610" stroke="#d97706" stroke-width="2" stroke-dasharray="8,7"/>
+  <text x="870" y="632" class="small">trust boundary</text>
+</svg>

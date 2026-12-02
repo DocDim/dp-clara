@@ -1,0 +1,42 @@
+services:
+  postgres:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      POSTGRES_DB: dp_clara
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - dp_clara_pgdata:/var/lib/postgresql/data
+      - ../sql:/docker-entrypoint-initdb.d:ro
+      - ./pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - ./pg_ident.conf:/etc/postgresql/pg_ident.conf:ro
+    shm_size: 1g
+    command:
+      - postgres
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - max_parallel_workers=8
+      - -c
+      - max_parallel_workers_per_gather=4
+      - -c
+      - hba_file=/etc/postgresql/pg_hba.conf
+      - -c
+      - ident_file=/etc/postgresql/pg_ident.conf
+
+  adminer:
+    # Adminer 6.3.1, pinned by digest.
+    image: adminer@sha256:cb8e97bff72b58e911743a0609075446bc0881fb7eca79137d8bc73736840a2b
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./adminer-plugins.php:/var/www/html/adminer-plugins.php:ro
+    depends_on:
+      - postgres
+
+volumes:
+  dp_clara_pgdata:
